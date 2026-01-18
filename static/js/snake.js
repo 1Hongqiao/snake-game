@@ -172,6 +172,12 @@ class Game {
     setupEventListeners() {
         document.addEventListener('keydown', (e) => this.handleKeydown(e));
 
+        // 触摸滑动手势支持
+        this.setupTouchControls();
+
+        // 虚拟方向键支持
+        this.setupVirtualControls();
+
         this.diffButtons.forEach(btn => {
             btn.addEventListener('click', () => {
                 if (this.gameState === 'playing') return;
@@ -357,6 +363,87 @@ class Game {
             this.ctx.roundRect(x + 1, y + 1, size, size, 4);
             this.ctx.fill();
         });
+    }
+
+    setupTouchControls() {
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let touchEndX = 0;
+        let touchEndY = 0;
+
+        const minSwipeDistance = 30;
+
+        this.canvas.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            touchStartX = e.changedTouches[0].screenX;
+            touchStartY = e.changedTouches[0].screenY;
+
+            // 点击画布开始游戏
+            if (this.gameState === 'idle' || this.gameState === 'gameover') {
+                this.start();
+            }
+        }, { passive: false });
+
+        this.canvas.addEventListener('touchend', (e) => {
+            e.preventDefault();
+            touchEndX = e.changedTouches[0].screenX;
+            touchEndY = e.changedTouches[0].screenY;
+
+            const deltaX = touchEndX - touchStartX;
+            const deltaY = touchEndY - touchStartY;
+
+            if (Math.abs(deltaX) < minSwipeDistance && Math.abs(deltaY) < minSwipeDistance) {
+                return;
+            }
+
+            if (this.gameState === 'playing') {
+                if (Math.abs(deltaX) > Math.abs(deltaY)) {
+                    // 水平滑动
+                    this.snake.setDirection(deltaX > 0 ? 'right' : 'left');
+                } else {
+                    // 垂直滑动
+                    this.snake.setDirection(deltaY > 0 ? 'down' : 'up');
+                }
+            }
+        }, { passive: false });
+    }
+
+    setupVirtualControls() {
+        const virtualControls = document.getElementById('virtualControls');
+        if (!virtualControls) return;
+
+        const buttons = virtualControls.querySelectorAll('.control-btn');
+        buttons.forEach(btn => {
+            const direction = btn.dataset.direction;
+            if (direction) {
+                btn.addEventListener('touchstart', (e) => {
+                    e.preventDefault();
+                    if (this.gameState === 'playing') {
+                        this.snake.setDirection(direction);
+                    }
+                }, { passive: false });
+
+                btn.addEventListener('click', () => {
+                    if (this.gameState === 'playing') {
+                        this.snake.setDirection(direction);
+                    }
+                });
+            }
+        });
+
+        // 移动端开始按钮
+        const startBtn = document.getElementById('mobileStartBtn');
+        if (startBtn) {
+            startBtn.addEventListener('click', () => {
+                if (this.gameState === 'idle' || this.gameState === 'gameover') {
+                    this.start();
+                } else if (this.gameState === 'playing') {
+                    this.pause();
+                } else if (this.gameState === 'paused') {
+                    this.resume();
+                }
+            });
+        }
     }
 
     drawFood() {

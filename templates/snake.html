@@ -43,7 +43,7 @@
                 <div class="overlay-content">
                     <h2 id="overlayTitle">贪吃蛇</h2>
                     <p id="overlayMessage">按 Enter 开始游戏</p>
-                    <p class="controls-hint">方向键/WASD 控制方向<br>空格键 暂停/继续</p>
+                    <p class="controls-hint">方向键/WASD 控制方向<br>空格键 暂停/继续<br>移动端：滑动屏幕或使用虚拟按键</p>
                 </div>
             </div>
         </div>
@@ -53,6 +53,19 @@
                 <span class="sound-on">音效开启</span>
                 <span class="sound-off" style="display:none">音效关闭</span>
             </button>
+        </div>
+
+        <!-- 移动端虚拟方向键 -->
+        <div id="virtualControls" class="virtual-controls">
+            <button id="mobileStartBtn" class="control-btn start-btn">开始</button>
+            <div class="d-pad">
+                <button class="control-btn up-btn" data-direction="up">▲</button>
+                <div class="d-pad-middle">
+                    <button class="control-btn left-btn" data-direction="left">◀</button>
+                    <button class="control-btn right-btn" data-direction="right">▶</button>
+                </div>
+                <button class="control-btn down-btn" data-direction="down">▼</button>
+            </div>
         </div>
 
     </div>
