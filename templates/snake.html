@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>贪吃蛇游戏</title>
+    <link rel="stylesheet" href="/static/css/snake.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>贪吃蛇</h1>
+            <p class="subtitle">经典小游戏</p>
+        </header>
+
+        <div class="game-info">
+            <div class="score-panel">
+                <div class="score-item">
+                    <span class="label">当前分数</span>
+                    <span id="currentScore" class="value">0</span>
+                </div>
+                <div class="score-item">
+                    <span class="label">最高分</span>
+                    <span id="highScore" class="value">0</span>
+                </div>
+            </div>
+
+            <div class="difficulty-panel">
+                <span class="label">难度选择</span>
+                <div class="difficulty-buttons">
+                    <button class="diff-btn" data-speed="150">简单</button>
+                    <button class="diff-btn active" data-speed="100">普通</button>
+                    <button class="diff-btn" data-speed="60">困难</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-container">
+            <canvas id="gameCanvas" width="400" height="400"></canvas>
+
+            <div id="overlay" class="overlay">
+                <div class="overlay-content">
+                    <h2 id="overlayTitle">贪吃蛇</h2>
+                    <p id="overlayMessage">按 Enter 开始游戏</p>
+                    <p class="controls-hint">方向键/WASD 控制方向<br>空格键 暂停/继续</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="sound-control">
+            <button id="soundToggle" class="sound-btn">
+                <span class="sound-on">音效开启</span>
+                <span class="sound-off" style="display:none">音效关闭</span>
+            </button>
+        </div>
+
+    </div>
+
+    <script src="/static/js/snake.js"></script>
+</body>
+</html>
